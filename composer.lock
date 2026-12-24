@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4a9ae8ad5fccc2eb524b866965a2fc9f",
+    "content-hash": "62523dd8c61a3a59dd532df47d91afbc",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -2369,16 +2369,16 @@
         },
         {
             "name": "nativephp/mobile",
-            "version": "4.10.1",
+            "version": "4.10.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/NativePHP/mobile-air.git",
-                "reference": "790298aae7465482442b9b6cfc7118f65b2075d0"
+                "reference": "c045913e88dd6f3be99ec70c1f136cadf1075edf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/NativePHP/mobile-air/zipball/790298aae7465482442b9b6cfc7118f65b2075d0",
-                "reference": "790298aae7465482442b9b6cfc7118f65b2075d0",
+                "url": "https://api.github.com/repos/NativePHP/mobile-air/zipball/c045913e88dd6f3be99ec70c1f136cadf1075edf",
+                "reference": "c045913e88dd6f3be99ec70c1f136cadf1075edf",
                 "shasum": ""
             },
             "require": {
@@ -2460,9 +2460,9 @@
             ],
             "support": {
                 "issues": "https://github.com/NativePHP/mobile-air/issues",
-                "source": "https://github.com/NativePHP/mobile-air/tree/4.10.1"
+                "source": "https://github.com/NativePHP/mobile-air/tree/4.10.2"
             },
-            "time": "2026-12-20T03:25:00+00:00"
+            "time": "2026-12-22T18:49:08+00:00"
         },
         {
             "name": "nativephp/mobile-browser",
@@ -2521,20 +2521,20 @@
         },
         {
             "name": "nativephp/mobile-ui",
-            "version": "0.6.0",
+            "version": "0.12.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/NativePHP/mobile-ui.git",
-                "reference": "c2d78e0c544400d326118c0afbc0d8664b3367d9"
+                "reference": "5573ab2eb956a108034b543c1f5a913aa88ca792"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/NativePHP/mobile-ui/zipball/c2d78e0c544400d326118c0afbc0d8664b3367d9",
-                "reference": "c2d78e0c544400d326118c0afbc0d8664b3367d9",
+                "url": "https://api.github.com/repos/NativePHP/mobile-ui/zipball/5573ab2eb956a108034b543c1f5a913aa88ca792",
+                "reference": "5573ab2eb956a108034b543c1f5a913aa88ca792",
                 "shasum": ""
             },
             "require": {
-                "nativephp/mobile": "^4.5",
+                "nativephp/mobile": "^4.10.2",
                 "php": "^8.3"
             },
             "require-dev": {
@@ -2571,7 +2571,7 @@
             "description": "Native SwiftUI and Jetpack Composer components for NativePHP",
             "support": {
                 "issues": "https://github.com/NativePHP/mobile-ui/issues",
-                "source": "https://github.com/NativePHP/mobile-ui/tree/0.6.0"
+                "source": "https://github.com/NativePHP/mobile-ui/tree/0.12.2"
             },
             "funding": [
                 {
@@ -2579,7 +2579,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-09-19T15:06:44+00:00"
+            "time": "2026-12-22T18:52:54+00:00"
         },
         {
             "name": "nesbot/carbon",

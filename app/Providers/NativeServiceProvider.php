@@ -38,6 +38,8 @@ class NativeServiceProvider extends ServiceProvider
         return [
             NativeUIServiceProvider::class,
             BrowserServiceProvider::class,
+            \Native\Mobile\UI\NativeUIServiceProvider::class,
+        
         ];
     }
 }

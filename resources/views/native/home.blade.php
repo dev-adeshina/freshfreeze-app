@@ -21,7 +21,7 @@
             NativePHP Starter Kit
         </text>
         <text font="lobster" ref="welcome-subtitle" class="mt-2 mb-8 text-center text-theme-on-surface-variant">
-            Your app is ready.
+            Adeola starter
         </text>
 
         <column class="w-full gap-3">
