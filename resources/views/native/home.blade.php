@@ -18,7 +18,7 @@
         </row>
 
         <text font="accent" ref="welcome-title" class="text-xl font-bold text-center text-theme-on-surface">
-            NativePHP Starter Kit
+            Your app is ready.
         </text>
         <text font="lobster" ref="welcome-subtitle" class="mt-2 mb-8 text-center text-theme-on-surface-variant">
             Adeola starter

@@ -15,11 +15,11 @@ Deliver the visible result above within this unit's system boundary. Implement o
 
 ## 2. Scope
 
-- Create the NativePHP application structure.
+- Create the NativePHP application structure using the version and starter structure selected for this repository.
 - Implement mobile navigation and screen containers.
 - Add placeholder screens for home, shop, product detail, cart, checkout, orders, tracking and account.
 - Apply the approved mobile visual language and responsive/safe-area behaviour.
-- Use local mock data only.
+- Use clearly isolated local mock/fixture data only; keep it out of production builds and do not present it as live stock, pricing or order state.
 - Recreate the approved mobile customer journeys from the supplied mobile references: home, shop/catalogue, product detail, cart, checkout, orders, tracking and account.
 - Keep mobile navigation, layouts, assets and platform-specific behaviour inside this NativePHP repository.
 
@@ -94,7 +94,7 @@ It must also demonstrate that previously completed dependencies remain intact an
 
 ## 4. Acceptance Criteria
 
-- The mobile app launches in the supported development environment.
+- The mobile app launches in the explicitly agreed NativePHP development target(s); do not claim Android/iOS support until each target is verified.
 - Primary screens are reachable through navigation.
 - The mobile layout follows the selected mobile references.
 - No live backend connection is needed.

@@ -16,10 +16,11 @@ Deliver the visible result above within this unit's system boundary. Implement o
 ## 2. Scope
 
 - Implement a shared API client/configuration and request error handling for the main FRESH FREEZE versioned REST API (initial base path `/api/v1/`).
+- Use only endpoint paths, methods, payloads, response envelopes and authentication requirements published by the main repository. The `/api/v1/` prefix alone is not a complete API contract.
 - Treat the main repository's published API contract as authoritative; document any missing endpoint as a cross-repository dependency rather than implementing business logic locally.
 - Connect approved authentication flow.
 - Connect profile/address, catalogue, pricing, cart and checkout.
-- Connect payment handoff/status verification.
+- Connect payment handoff/status verification using the backend-approved provider flow; never embed provider secret keys in the app.
 - Connect order list/detail/tracking.
 - Replace prototype mock data with server data.
 - Implement approved limited offline cache and synchronization rules only.
@@ -103,6 +104,9 @@ It must also demonstrate that previously completed dependencies remain intact an
 **Core rule: Every new unit must add to the existing project without destroying, weakening or unnecessarily reconstructing the work delivered by earlier units.**
 
 ## 4. Acceptance Criteria
+
+- A contract inventory maps every mobile feature to a documented backend endpoint and records method, path, auth requirement, request/response schema and error behaviour.
+- Missing or ambiguous API capabilities are recorded as blockers for the main repository; the mobile client does not invent endpoint contracts.
 
 - Mobile app uses the versioned API and does not duplicate authoritative business rules.
 - Tokens/credentials are stored using approved platform-safe storage.

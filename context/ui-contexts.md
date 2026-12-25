@@ -276,3 +276,18 @@ Do not introduce purple AI gradients or AI-specific visual treatments without an
 | Status Colors | Use semantic colors consistently |
 | Mobile First | Prioritize mobile shopping usability |
 | Desktop Adaptation | Expand and reorganize layouts rather than simply stretching mobile components |
+
+## 10. NativePHP Mobile Implementation Notes
+
+This design system is the visual source of truth, but web CSS values must not be copied blindly into native layouts.
+
+- Preserve the brand palette, typography hierarchy, component shape and visual intent.
+- Treat pixel values as design references. Map dimensions to the layout units and scaling behaviour supported by the selected NativePHP UI stack.
+- Use scalable text and verify accessibility text scaling; avoid fixed heights that clip translated or enlarged text.
+- Respect safe areas, status/navigation bars, keyboard insets and platform system gestures.
+- Use touch targets appropriate to the target platform (aim for at least 44–48 logical points/dp where practical).
+- Verify contrast and focus/pressed/disabled states on actual target devices.
+- Use native image sizing/caching conventions and provide loading/error placeholders; do not rely on remote images being instantly available.
+- The responsive web grid recommendations are not binding for native navigation or screen layout. Choose mobile-native layouts while preserving the design language.
+- Do not introduce web-only hover states, CSS gradients, shadows or browser APIs unless the selected NativePHP rendering layer supports them.
+- Confirm Inter and Manrope availability/licensing and bundle or provide font assets through the approved app asset pipeline; retain system fallbacks.

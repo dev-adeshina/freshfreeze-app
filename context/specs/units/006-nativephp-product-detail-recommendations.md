@@ -1,6 +1,6 @@
 # Unit 046: NativePHP Product Detail Recommendations
 
-- **Status:** Not started
+- **Status:** Draft — reconcile with the NativePHP repository tracker
 - **Build order:** 46 of 48
 - **System boundary:** Separate NativePHP mobile repository / product detail presentation boundary
 - **Visible result:** Mobile customers can view up to four complementary products on a product detail screen and deliberately select a recommended product, variation and quantity before adding it to their cart.
@@ -32,7 +32,7 @@ Deliver the visible result within this unit's system boundary. Implement only th
 2. Mobile repository's existing product catalogue and product detail units must be complete.
 3. Mobile repository's existing cart integration must be available.
 
-Do not begin implementation until each dependency is complete and its visible result has been verified. Reuse existing project decisions and components; do not rebuild them inside this unit.
+Do not begin implementation until each dependency is complete and its visible result has been verified. Reuse existing project decisions and components; do not rebuild them inside this unit. The cross-project reference number above does not establish execution order or prove that the mobile dependencies exist.
 
 ## Completed Unit Protection and Incremental Implementation
 

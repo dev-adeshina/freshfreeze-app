@@ -1,37 +1,21 @@
 # Progress Tracker
 
-Update this file after every meaningful implementation
-change.
-
 ## Current Phase
 
-- [e.g. Not started / In progress / Complete]
+- Complete
 
 ## Current Goal
 
-- [What you are building right now]
+- Unit 001 NativePHP application foundation
 
 ## Completed
 
-- None yet.
+- Unit 001: NativePHP mobile application foundation (2026-12-25). Screens and routes added; mock placeholders only.
 
 ## In Progress
 
-- None yet.
+- None.
 
 ## Next Up
 
-- [First unit to build]
-
-## Open Questions
-
-- [Any unresolved product or technical decisions]
-
-## Architecture Decisions
-
-- [Decisions made that affect the system design or
-  data model — include why the decision was made]
-
-## Session Notes
-
-- [Context needed to resume work in the next session]
+- Unit 002 API integration

@@ -81,7 +81,7 @@ routes/
 └── console.php
 ```
 
-The React and NativePHP code may live in the same repository or in separate client repositories. That repository/deployment decision is still open. Regardless of physical location, clients must follow the API and ownership rules in this document.
+The React customer frontend is integrated into the main Laravel repository. The NativePHP mobile application lives in its own Laravel-based project and separate repository, as confirmed in `architecture.md`. Do not reopen this repository decision. Both clients must follow the API and business-ownership rules in this document.
 
 ### 3.1 Domain ownership
 
@@ -351,6 +351,20 @@ Use Laravel Queues for work that can happen after the main request, such as noti
 - Mobile offline storage may keep previously fetched catalogue or other approved display data. Revalidate stock, price, account ownership and order/payment state with the server before committing an action.
 - Keep React components, hooks and API types named consistently. Use `PascalCase` for components and `camelCase` for functions and variables.
 - The chosen JavaScript/TypeScript tooling and exact formatting/lint rules should be recorded when the frontend setup is finalized.
+
+### 11.1 NativePHP-specific implementation rules
+
+- Treat the NativePHP project as a mobile client with a Laravel application structure, not as a second business backend.
+- Keep mobile screens, navigation, device APIs, permissions, local display cache and platform build configuration in the NativePHP repository.
+- Use the main monolith's documented, versioned API for customer and business operations. Do not add mobile-only business endpoints or local business tables.
+- Keep HTTP calls in a shared API/service layer. Centralize base URL configuration, authentication headers, timeouts, response parsing and error mapping.
+- Store session credentials only through a platform-appropriate secure-storage facility supported by the selected NativePHP version. Never use ordinary preferences, source files or a bundled `.env` as secure storage.
+- Treat local persistence as a cache. Mark stale/offline content clearly and never use it to confirm stock, price, checkout, payment or order state.
+- Request native permissions only when the related feature is used; handle denial and unavailable platform services without crashing.
+- Respect status/navigation bars, safe areas, keyboard behaviour, Android back navigation and platform-specific interaction conventions.
+- Do not assume a web browser API, CSS feature, JavaScript bridge or native plugin is available. Verify support against the exact NativePHP version and target platform before adopting it.
+- Keep platform-specific code behind small adapters when Android and iOS require different implementations.
+- Do not commit signing keys, provisioning profiles, push credentials, API secrets or production customer data.
 
 ## 12. File Upload and Media Standards
 

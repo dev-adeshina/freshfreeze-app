@@ -1,7 +1,7 @@
 # Unit 048: Recommendation Cross-Platform Integration and Acceptance
 
 - **Status:** Not started
-- **Build order:** 48 of 48
+- **Cross-project reference:** 048 (main-monolith acceptance unit; not part of the NativePHP build sequence)
 - **System boundary:** Main Laravel monolith integration boundary with separate NativePHP release-evidence gate
 - **Visible result:** A completed verification report demonstrates that recommendation management, API retrieval, React product detail/cart experiences and the separately implemented NativePHP product detail/cart experiences conform to the same approved business rules and API contract.
 - **Unit type:** Verification / integration
@@ -121,7 +121,7 @@ Before marking this unit complete:
 Resolve only decisions that block this unit. Preserve approved business invariants. Where a decision remains open, document the assumption and obtain approval before implementation if it affects data integrity, security, purchasing or architecture.
 
 ## 8. Agent Execution Rules
-- This unit belongs to the authoritative Laravel monolith repository.
+- This unit belongs to the authoritative Laravel monolith repository. Do not implement or track it as NativePHP mobile repository work.
 - Read `AGENTS.md`, `project-overview.md`, `architecture.md`, `ai-workflow-rules.md`, `code-standards.md` and `ui-context.md` where available and relevant.
 - The Laravel application owns the authoritative database, business rules and versioned API.
 - The React customer frontend and admin dashboard are integrated into this repository.
