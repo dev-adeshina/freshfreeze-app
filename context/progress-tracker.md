@@ -46,3 +46,5 @@
 - Pint formatting applied; all tests pass (6 NativePHP tests + ArchTest)
 - UI prototype images supplied by user (4 WhatsApp images for Home, Product Detail, Cart/Checkout, Order Tracking)
 - Shop, Orders, Account built using approved design extensions per user specifications
+- Typography alignment with ui-contexts.md typography scale: text-sm→text-[12px], text-base→text-[14px], text-xs→text-[11px], text-lg font-bold→text-lg font-semibold for section headings; page headings and prices keep font-bold. bottom-nav nav labels text-[10px]→text-[11px]. All 10 native blade files and product-card partial updated.
+- Test status: NativeHomeTest (3 passed) and ArchTest pass. Pre-existing failure: Tests\Feature\ExampleTest expects web route `/` → 200, but app is NativePHP mobile with no web `/` route (unrelated to typography changes).

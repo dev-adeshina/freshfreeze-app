@@ -14,12 +14,12 @@
             </row>
 
             <!-- Category filter chips -->
-            <text class="text-sm font-semibold text-theme-on-surface-variant mb-2">Categories</text>
+            <text class="text-[12px] font-medium text-theme-on-surface-variant mb-2">Categories</text>
             <row class="w-full gap-2 mb-5">
                 @foreach ($categories as $category)
                     <button
                         ref="cat-{{ $category['id'] }}"
-                        class="px-4 py-2 rounded-lg border text-sm font-medium"
+                        class="px-4 py-2 rounded-lg border text-[12px] font-medium"
                         :class="$selectedCategory === $category['id'] ? 'bg-theme-primary border-theme-primary text-theme-on-primary' : 'border-theme-outline bg-theme-surface text-theme-on-surface-variant'"
                         @press="selectCategory('{{ $category['id'] }}')"
                     >
@@ -30,7 +30,7 @@
 
             <!-- Product grid header with sort -->
             <row class="w-full justify-between items-center mb-3">
-                <text class="text-lg font-bold text-theme-on-background">Products</text>
+                <text class="text-lg font-semibold text-theme-on-background">Products</text>
                 <outlined-text-input label="Sort" native:model="sortBy" class="w-40" />
             </row>
 
@@ -52,7 +52,7 @@
             @if (count($products) === 0)
                 <column class="w-full items-center py-20 text-center">
                     <icon name="magnifyingglass" class="text-theme-on-surface-variant opacity-30" :size="48" />
-                    <text class="text-theme-on-surface-variant mt-3">No products found</text>
+                    <text class="text-[14px] text-theme-on-surface-variant mt-3">No products found</text>
                 </column>
             @endif
 

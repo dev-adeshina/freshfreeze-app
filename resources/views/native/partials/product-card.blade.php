@@ -13,10 +13,10 @@
                 <icon name="heart" class="text-theme-danger" :size="18" />
             </button>
         </column>
-        <text class="text-base font-semibold text-theme-on-surface">{{ $product['name'] }}</text>
-        <text class="text-sm text-theme-on-surface-variant">{{ $product['weight'] }} &middot; {{ $product['category'] }}</text>
+        <text class="text-[14px] font-semibold text-theme-on-surface">{{ $product['name'] }}</text>
+        <text class="text-[12px] text-theme-on-surface-variant">{{ $product['weight'] }} &middot; {{ $product['category'] }}</text>
         <row class="w-full items-center justify-between mt-1">
-            <text class="text-base font-bold text-theme-price">{{ $product['price'] }}</text>
+            <text class="text-[14px] font-bold text-theme-price">{{ $product['price'] }}</text>
             <button class="w-8 h-8 rounded-full bg-theme-primary items-center justify-center" @press="addToCart({{ $product['id'] }})">
                 <icon name="plus" class="text-theme-on-primary" :size="16" />
             </button>

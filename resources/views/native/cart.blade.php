@@ -16,16 +16,16 @@
             @if (count($cartItems) > 0)
 
                 <!-- Your Items -->
-                <text class="text-lg font-bold text-theme-on-background mb-3">Your Items</text>
+                <text class="text-lg font-semibold text-theme-on-background mb-3">Your Items</text>
 
                 @foreach ($cartItems as $item)
                     <column class="w-full gap-3 mb-3">
                         <row class="w-full items-start justify-between gap-3 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
                             <image src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-20 h-20 rounded-xl object-cover" />
                             <column class="flex-1 gap-1">
-                                <text class="text-base font-semibold text-theme-on-surface">{{ $item['name'] }}</text>
+                                <text class="text-[14px] font-semibold text-theme-on-surface">{{ $item['name'] }}</text>
                                 <row class="w-full items-center gap-1">
-                                    <text class="text-xs font-medium text-theme-on-surface-variant">{{ $item['weight'] }} &middot; {{ $item['category'] }}</text>
+                                    <text class="text-[11px] font-medium text-theme-on-surface-variant">{{ $item['weight'] }} &middot; {{ $item['category'] }}</text>
                                     @if ($item['frozen'])
                                         <badge variant="success" class="px-1.5 py-0.5 rounded-lg">
                                             <text class="text-[9px] font-semibold text-theme-on-success">Frozen</text>
@@ -33,18 +33,18 @@
                                     @endif
                                 </row>
                                 <row class="w-full items-center justify-between mt-1">
-                                    <text class="text-sm font-medium text-theme-on-surface">{{ $item['price'] }}</text>
+                                    <text class="text-[12px] font-medium text-theme-on-surface">{{ $item['price'] }}</text>
                                     @if ($item['originalPrice'])
-                                        <text class="text-xs font-medium text-theme-on-surface-variant line-through">{{ $item['originalPrice'] }}</text>
+                                        <text class="text-[11px] font-medium text-theme-on-surface-variant line-through">{{ $item['originalPrice'] }}</text>
                                     @endif
                                 </row>
                             </column>
                             <row class="items-center gap-2">
-                                <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center text-xs" @press="decrementQuantity({{ $item['id'] }})">
+                                <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="decrementQuantity({{ $item['id'] }})">
                                     <icon name="minus" class="text-theme-on-surface-variant" :size="14" />
                                 </button>
-                                <text class="text-sm font-semibold text-theme-on-surface">{{ $item['quantity'] }}</text>
-                                <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center text-xs" @press="incrementQuantity({{ $item['id'] }})">
+                                <text class="text-[12px] font-semibold text-theme-on-surface">{{ $item['quantity'] }}</text>
+                                <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="incrementQuantity({{ $item['id'] }})">
                                     <icon name="plus" class="text-theme-on-surface-variant" :size="14" />
                                 </button>
                                 <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center" @press="removeItem({{ $item['id'] }})">
@@ -56,19 +56,19 @@
                 @endforeach
 
                 <!-- Order Summary -->
-                <text class="text-lg font-bold text-theme-on-background mt-6 mb-2">Order Summary</text>
+                <text class="text-lg font-semibold text-theme-on-background mt-6 mb-2">Order Summary</text>
                 <column class="w-full gap-2 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
                     <row class="w-full justify-between">
-                        <text class="text-sm text-theme-on-surface-variant">Subtotal</text>
-                        <text class="text-sm font-medium text-theme-on-surface">₦{{ number_format(subtotal()) }}</text>
+                        <text class="text-[12px] text-theme-on-surface-variant">Subtotal</text>
+                        <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format(subtotal()) }}</text>
                     </row>
                     <row class="w-full justify-between">
-                        <text class="text-sm text-theme-on-surface-variant">Delivery Fee</text>
-                        <text class="text-sm font-medium text-theme-on-surface">₦1,000</text>
+                        <text class="text-[12px] text-theme-on-surface-variant">Delivery Fee</text>
+                        <text class="text-[12px] font-medium text-theme-on-surface">₦1,000</text>
                     </row>
                     <divider class="w-full my-2 border-theme-outline" />
                     <row class="w-full justify-between">
-                        <text class="text-base font-bold text-theme-on-surface">Total</text>
+                        <text class="text-[14px] font-semibold text-theme-on-surface">Total</text>
                         <text class="text-xl font-bold text-theme-price">₦{{ number_format(total()) }}</text>
                     </row>
                 </column>
@@ -78,8 +78,8 @@
                 <!-- Empty cart state -->
                 <column class="w-full items-center py-20 text-center">
                     <icon name="cart" class="text-theme-on-surface-variant opacity-30" :size="64" />
-                    <text class="text-lg font-bold text-theme-on-background mt-4">Your cart is empty</text>
-                    <text class="text-base text-theme-on-surface-variant mt-1">Add some frozen goodies to get started.</text>
+                    <text class="text-lg font-semibold text-theme-on-background mt-4">Your cart is empty</text>
+                    <text class="text-[14px] text-theme-on-surface-variant mt-1">Add some frozen goodies to get started.</text>
                     <button variant="primary" class="mt-8 px-8 py-3 rounded-xl font-semibold" @press="goToShop">
                         Start Shopping
                     </button>
