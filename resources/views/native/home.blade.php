@@ -1,6 +1,6 @@
 <column ref="home-screen" fill class="safe-area bg-theme-background">
     <scroll-view ref="home-scroll" class="w-full">
-        <column class="w-full px-4 py-4 gap-6">
+        <column class="w-full px-4 py-4 gap-4">
 
             <!-- Header -->
             <row class="w-full items-start justify-between mb-2">
@@ -19,13 +19,13 @@
             <!-- Search bar -->
             <row class="w-full items-center gap-2 mb-2">
                 <outlined-text-input label="Search products" native:model="searchQuery" class="flex-1" />
-                <button variant="primary" class="px-3 py-3 rounded-xl" @press="goToShop">
+                <button variant="primary" class="px-4 py-3 rounded-xl" @press="goToShop">
                     <icon name="slider.horizontal.3" class="text-theme-on-primary" :size="18" />
                 </button>
             </row>
 
             <!-- Promotional banner -->
-            <column class="w-full rounded-2xl bg-theme-primary p-6 gap-3" @press="goToShop">
+            <column class="w-full rounded-xl bg-theme-primary p-4 gap-3" @press="goToShop">
                 <row class="w-full items-start">
                     <column class="gap-1">
                         <text class="text-[12px] font-medium text-theme-on-primary opacity-90">Frozen Party Essentials</text>
@@ -37,7 +37,7 @@
                     </column>
                 </row>
                 <row class="w-full justify-end mt-2">
-                    <button variant="primary" class="px-5 py-2 rounded-xl" @press="goToShop">
+                    <button variant="primary" class="px-4 py-2 rounded-xl" @press="goToShop">
                         <text class="text-theme-on-primary font-semibold">Shop Now</text>
                     </button>
                 </row>
@@ -45,7 +45,7 @@
 
             <!-- Categories -->
             <text class="text-lg font-semibold text-theme-on-background">Categories</text>
-            <row class="w-full gap-3 mb-6">
+            <row class="w-full gap-3 mb-4">
                 @foreach ($categories as $category)
                     <column
                         ref="cat-{{ $category['id'] }}"
@@ -53,7 +53,7 @@
                         @press="selectCategory('{{ $category['id'] }}')"
                         :class="$selectedCategory === $category['id'] ? '' : ''"
                     >
-                        <column class="w-12 h-12 rounded-xl bg-theme-surface-variant items-center justify-center border" :class="$selectedCategory === $category['id'] ? 'border-theme-primary' : 'border-theme-outline'">
+                        <column class="w-11 h-11 rounded-xl bg-theme-surface-variant items-center justify-center border" :class="$selectedCategory === $category['id'] ? 'border-theme-primary' : 'border-theme-outline'">
                             <icon name="{{ $category['icon'] }}" :class="$selectedCategory === $category['id'] ? 'text-theme-primary' : 'text-theme-on-surface-variant'" :size="20" />
                         </column>
                         <text class="text-[11px] font-medium" :class="$selectedCategory === $category['id'] ? 'text-theme-primary' : 'text-theme-on-surface-variant'">{{ $category['name'] }}</text>

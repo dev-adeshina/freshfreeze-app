@@ -1,6 +1,6 @@
 <column ref="orders-screen" fill class="safe-area bg-theme-background">
     <scroll-view ref="orders-scroll" class="w-full">
-        <column class="w-full px-4 py-4 gap-5">
+        <column class="w-full px-4 py-4 gap-4">
 
             <!-- Header -->
             <row class="w-full items-center justify-between mb-3">
@@ -8,10 +8,10 @@
             </row>
 
             <!-- Tabs -->
-            <row class="w-full gap-1 mb-5">
+            <row class="w-full gap-1 mb-4">
                 <button
                     ref="tab-active"
-                    class="flex-1 h-10 rounded-xl border items-center justify-center text-[12px] font-medium"
+                    class="flex-1 h-11 rounded-xl border items-center justify-center text-[11px] font-medium"
                     :class="$activeTab === 'active' ? 'border-theme-primary bg-theme-brand-50 text-theme-primary' : 'border-theme-outline bg-theme-surface text-theme-on-surface-variant'"
                     @press="selectTab('active')"
                 >
@@ -19,7 +19,7 @@
                 </button>
                 <button
                     ref="tab-past"
-                    class="flex-1 h-10 rounded-xl border items-center justify-center text-[12px] font-medium"
+                    class="flex-1 h-11 rounded-xl border items-center justify-center text-[11px] font-medium"
                     :class="$activeTab === 'past' ? 'border-theme-primary bg-theme-brand-50 text-theme-primary' : 'border-theme-outline bg-theme-surface text-theme-on-surface-variant'"
                     @press="selectTab('past')"
                 >
@@ -30,9 +30,9 @@
             @if ($activeTab === 'active')
                 @if (count($activeOrders) > 0)
                     @foreach ($activeOrders as $order)
-                        <column class="w-full gap-3 mb-4">
-                            <row class="w-full items-start justify-between gap-3 p-4 rounded-xl bg-theme-surface border border-theme-outline">
-                                <column class="gap-1">
+                        <column class="w-full gap-2 mb-3">
+                            <row class="w-full items-start justify-between gap-2 p-3 rounded-xl bg-theme-surface border border-theme-outline">
+                                <column class="gap-0.5">
                                     <row class="w-full items-center justify-between">
                                         <text class="text-[14px] font-semibold text-theme-on-surface">{{ $order['id'] }}</text>
                                         <badge variant="success" class="px-2 py-1 rounded-lg">
@@ -45,7 +45,7 @@
                                 <text class="text-[14px] font-bold text-theme-price">{{ $order['total'] }}</text>
                             </row>
                             <row class="w-full justify-between items-center">
-                                <button class="flex-1 h-10 rounded-lg border border-theme-outline items-center justify-center text-[12px]" @press="viewDetails('{{ $order['id'] }}')">
+                                <button class="flex-1 h-11 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="viewDetails('{{ $order['id'] }}')">
                                     View Details
                                 </button>
                                 <button class="flex-1 h-10 rounded-lg border border-theme-outline items-center justify-center text-[12px] text-theme-brand" @press="trackOrder('{{ $order['id'] }}')">
@@ -55,18 +55,18 @@
                         </column>
                     @endforeach
                 @else
-                    <column class="w-full items-center py-16 text-center">
+                    <column class="w-full items-center py-12 text-center">
                         <icon name="clock" class="text-theme-on-surface-variant opacity-30" :size="48" />
-                        <text class="text-lg font-semibold text-theme-on-background mt-4">No active orders</text>
+                        <text class="text-lg font-semibold text-theme-on-background mt-3">No active orders</text>
                         <text class="text-[14px] text-theme-on-surface-variant mt-1">Your active orders will appear here.</text>
                     </column>
                 @endif
             @else
                 @if (count($pastOrders) > 0)
                     @foreach ($pastOrders as $order)
-                        <column class="w-full gap-3 mb-4">
-                            <row class="w-full items-start justify-between gap-3 p-4 rounded-xl bg-theme-surface border border-theme-outline">
-                                <column class="gap-1">
+                        <column class="w-full gap-2 mb-3">
+                            <row class="w-full items-start justify-between gap-2 p-3 rounded-xl bg-theme-surface border border-theme-outline">
+                                <column class="gap-0.5">
                                     <row class="w-full items-center justify-between">
                                         <text class="text-[14px] font-semibold text-theme-on-surface">{{ $order['id'] }}</text>
                                         <badge variant="success" class="px-2 py-1 rounded-lg">
@@ -79,7 +79,7 @@
                                 <text class="text-[14px] font-bold text-theme-price">{{ $order['total'] }}</text>
                             </row>
                             <row class="w-full justify-between items-center">
-                                <button class="flex-1 h-10 rounded-lg border border-theme-outline items-center justify-center text-[12px]" @press="viewDetails('{{ $order['id'] }}')">
+                                <button class="flex-1 h-11 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="viewDetails('{{ $order['id'] }}')">
                                     View Details
                                 </button>
                                 <button class="flex-1 h-10 rounded-lg border border-theme-outline items-center justify-center text-[12px] text-theme-brand" @press="trackOrder('{{ $order['id'] }}')">
@@ -89,9 +89,9 @@
                         </column>
                     @endforeach
                 @else
-                    <column class="w-full items-center py-16 text-center">
+                    <column class="w-full items-center py-12 text-center">
                         <icon name="clock" class="text-theme-on-surface-variant opacity-30" :size="48" />
-                        <text class="text-lg font-semibold text-theme-on-background mt-4">No past orders</text>
+                        <text class="text-lg font-semibold text-theme-on-background mt-3">No past orders</text>
                         <text class="text-[14px] text-theme-on-surface-variant mt-1">Your order history will appear here.</text>
                     </column>
                 @endif

@@ -1,6 +1,6 @@
 <column ref="cart-screen" fill class="safe-area bg-theme-background">
     <scroll-view ref="cart-scroll" class="w-full">
-        <column class="w-full px-4 py-4 gap-5">
+        <column class="w-full px-4 py-4 gap-4">
 
             <!-- Header -->
             <row class="w-full items-center justify-between mb-3">
@@ -20,8 +20,8 @@
 
                 @foreach ($cartItems as $item)
                     <column class="w-full gap-3 mb-3">
-                        <row class="w-full items-start justify-between gap-3 p-4 rounded-xl bg-theme-surface border border-theme-outline">
-                            <image src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-20 h-20 rounded-xl object-cover" />
+                        <row class="w-full items-start justify-between gap-2 p-3 rounded-xl bg-theme-surface border border-theme-outline">
+                            <image src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-16 h-16 rounded-xl object-cover" />
                             <column class="flex-1 gap-1">
                                 <text class="text-[14px] font-semibold text-theme-on-surface">{{ $item['name'] }}</text>
                                 <row class="w-full items-center gap-1">
@@ -56,8 +56,8 @@
                 @endforeach
 
                 <!-- Order Summary -->
-                <text class="text-lg font-semibold text-theme-on-background mt-6 mb-2">Order Summary</text>
-                <column class="w-full gap-2 p-4 rounded-xl bg-theme-surface border border-theme-outline">
+                <text class="text-lg font-semibold text-theme-on-background mt-4 mb-2">Order Summary</text>
+                <column class="w-full gap-1.5 p-3 rounded-xl bg-theme-surface border border-theme-outline">
                     <row class="w-full justify-between">
                         <text class="text-[12px] text-theme-on-surface-variant">Subtotal</text>
                         <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format($this->subtotal()) }}</text>
@@ -69,18 +69,18 @@
                     <divider class="w-full my-2 border-theme-outline" />
                     <row class="w-full justify-between">
                         <text class="text-[14px] font-semibold text-theme-on-surface">Total</text>
-                        <text class="text-xl font-bold text-theme-price">₦{{ number_format($this->total()) }}</text>
+                        <text class="text-[20px] font-bold text-theme-price">₦{{ number_format($this->total()) }}</text>
                     </row>
                 </column>
 
             @else
 
                 <!-- Empty cart state -->
-                <column class="w-full items-center py-16 text-center">
-                    <icon name="cart" class="text-theme-on-surface-variant opacity-30" :size="64" />
-                    <text class="text-lg font-semibold text-theme-on-background mt-4">Your cart is empty</text>
+                <column class="w-full items-center py-12 text-center">
+                    <icon name="cart" class="text-theme-on-surface-variant opacity-30" :size="48" />
+                    <text class="text-lg font-semibold text-theme-on-background mt-3">Your cart is empty</text>
                     <text class="text-[14px] text-theme-on-surface-variant mt-1">Add some frozen goodies to get started.</text>
-                    <button variant="primary" class="mt-8 px-8 h-11 rounded-xl font-semibold" @press="goToShop">
+                    <button variant="primary" class="mt-6 px-8 h-11 rounded-xl font-semibold" @press="goToShop">
                         Start Shopping
                     </button>
                 </column>
