@@ -1,82 +1,84 @@
-<column
-    ref="welcome-screen"
-    fill
-    center
-    class="safe-area bg-theme-background px-6 py-6"
->
-    <column
-        ref="welcome-card"
-        class="w-full rounded-2xl bg-theme-surface p-10 shadow-md"
-    >
-        <row ref="nativephp-logo-container" class="w-full justify-center mb-6">
-            <image
-                ref="nativephp-logo"
-                src="{{ public_path('images/nativephp-logo.png') }}"
-                alt="NativePHP"
-                class="w-16 h-16 object-contain"
-            />
-        </row>
+<column ref="home-screen" fill class="safe-area bg-theme-background">
+    <scroll-view ref="home-scroll" class="w-full">
+        <column class="w-full px-4 py-4 gap-6">
 
-        <text font="accent" ref="welcome-title" class="text-xl font-bold text-center text-theme-on-surface">
-            Your app is ready.
-        </text>
-        <text font="lobster" ref="welcome-subtitle" class="mt-2 mb-8 text-center text-theme-on-surface-variant">
-            Adeola starter
-        </text>
-
-        <column class="w-full gap-3">
-            <row
-                ref="docs-link"
-                a11y-label="Read the Docs"
-                a11y-hint="Opens the documentation in an in-app browser"
-                class="w-full items-center gap-3 rounded-lg border border-theme-outline bg-theme-surface-variant px-4 py-[14]"
-                @press="openDocs"
-            >
-                <icon name="book.pages" class="text-theme-on-surface" :size="20" />
-                <text  class="flex-1 text-sm font-normal text-theme-on-surface">
-                    Read the Docs
-                </text>
-                <icon name="arrow.up.right" class="text-theme-on-surface opacity-50" :size="16" />
+            <!-- Header -->
+            <row class="w-full items-start justify-between mb-2">
+                <column class="gap-1">
+                    <image src="images/nativephp-logo.png" alt="FRESH FREEZE" class="w-10 h-10 object-contain" />
+                    <text class="text-sm font-semibold text-theme-on-background">Ibadan, Nigeria</text>
+                </column>
+                <row class="items-center gap-3">
+                    <icon name="bell" class="text-theme-on-background" :size="22" a11y-label="Notifications" a11y-hint="Shows your notification center" @press="showNotifications" />
+                    <image src="images/nativephp-logo.png" alt="Customer profile" class="w-9 h-9 rounded-full object-cover border border-theme-outline" />
+                </row>
             </row>
 
-            <row
-                ref="community-link"
-                a11y-label="Join the Community"
-                a11y-hint="Opens the Discord invite in your browser"
-                class="w-full items-center gap-3 rounded-lg border border-theme-outline bg-theme-surface-variant px-4 py-[14]"
-                @press="openDiscord"
-            >
-                <icon name="person.3" class="text-theme-on-surface" :size="20" />
-                <text  class="flex-1 text-sm font-normal text-theme-on-surface">
-                    Join the Community
-                </text>
-                <icon name="arrow.up.right" class="text-theme-on-surface opacity-50" :size="16" />
+            <!-- Search bar -->
+            <row class="w-full items-center gap-2 mb-2">
+                <outlined-text-input label="Search products" native:model="searchQuery" class="flex-1" />
+                <button variant="primary" class="px-3 py-3 rounded-xl" @press="goToShop">
+                    <icon name="slider.horizontal.3" class="text-theme-on-primary" :size="18" />
+                </button>
             </row>
 
-            <row
-                ref="github-link"
-                a11y-label="Explore on GitHub"
-                a11y-hint="Opens the GitHub organization in your browser"
-                class="w-full items-center gap-3 rounded-lg border border-theme-outline bg-theme-surface-variant px-4 py-[14]"
-                @press="openGitHub"
-            >
-                <icon name="chevron.left.forwardslash.chevron.right" class="text-theme-on-surface" :size="20" />
-                <text  class="flex-1 text-sm font-normal text-theme-on-surface">
-                    Explore on GitHub
-                </text>
-                <icon name="arrow.up.right" class="text-theme-on-surface opacity-50" :size="16" />
+            <!-- Promotional banner -->
+            <column class="w-full rounded-2xl bg-theme-primary p-6 gap-3" @press="goToShop">
+                <row class="w-full items-start justify-between">
+                    <column class="gap-1">
+                        <text class="text-sm font-semibold text-theme-on-primary opacity-90">Frozen Party Essentials</text>
+                        <text class="text-2xl font-bold text-theme-on-primary leading-tight">Owambe Pack</text>
+                        <text class="text-lg font-bold text-theme-on-primary">₦145,000</text>
+                        <badge variant="success" class="px-2 py-1 rounded-lg">
+                            <text class="text-[10px] font-semibold text-theme-on-success">Save ₦15,000</text>
+                        </badge>
+                    </column>
+                    <image src="images/nativephp-logo.png" alt="Promo" class="w-20 h-20 object-contain opacity-15" />
+                </row>
+                <row class="w-full justify-end mt-2">
+                    <button variant="primary" class="px-5 py-2 rounded-xl" @press="goToShop">
+                        <text class="text-theme-on-primary font-semibold">Shop Now</text>
+                    </button>
+                </row>
+            </column>
+
+            <!-- Categories -->
+            <text class="text-lg font-bold text-theme-on-background">Categories</text>
+            <row class="w-full gap-3 mb-6">
+                @foreach ($categories as $category)
+                    <column
+                        ref="cat-{{ $category['id'] }}"
+                        class="items-center gap-2"
+                        @press="selectCategory('{{ $category['id'] }}')"
+                        :class="$selectedCategory === $category['id'] ? '' : ''"
+                    >
+                        <column class="w-12 h-12 rounded-xl bg-theme-surface-variant items-center justify-center border" :class="$selectedCategory === $category['id'] ? 'border-theme-primary' : 'border-theme-outline'">
+                            <icon name="{{ $category['icon'] }}" :class="$selectedCategory === $category['id'] ? 'text-theme-primary' : 'text-theme-on-surface-variant'" :size="20" />
+                        </column>
+                        <text class="text-xs font-medium" :class="$selectedCategory === $category['id'] ? 'text-theme-primary' : 'text-theme-on-surface-variant'">{{ $category['name'] }}</text>
+                    </column>
+                @endforeach
             </row>
+
+            <!-- Popular Near You -->
+            <row class="w-full justify-between mb-3">
+                <text class="text-lg font-bold text-theme-on-background">Popular Near You</text>
+                <text class="text-sm font-medium text-theme-brand" @press="goToShop">View All →</text>
+            </row>
+
+            <!-- Product grid -->
+            <column class="w-full gap-3">
+                @foreach (array_chunk($products, 2) as $rowProducts)
+                    <row class="w-full gap-3">
+                        @foreach ($rowProducts as $product)
+                            @include('native.partials.product-card', ['product' => $product])
+                        @endforeach
+                    </row>
+                @endforeach
+            </column>
+
         </column>
+    </scroll-view>
 
-        <divider class="w-full my-6 border-theme-outline" />
-
-        <column ref="welcome-footer" class="w-full items-center gap-1">
-            <text font="lobster" class="w-full text-center text-theme-on-surface-variant">
-                Built on NativePHP · Made by Bifrost
-            </text>
-            <text font="lobster" class="w-full text-center text-theme-on-surface-variant">
-                Powered by Laravel
-            </text>
-        </column>
-    </column>
+    @include('native.partials.bottom-nav', ['active' => 'home'])
 </column>

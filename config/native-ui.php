@@ -66,6 +66,14 @@ return [
             'destructive' => '#B91C1C',
             'on-destructive' => '#FFFFFF',
 
+            // Semantic status colors — success, warning, info.
+            'success' => '#159768',
+            'on-success' => '#FFFFFF',
+            'warning' => '#D99319',
+            'on-warning' => '#FFFFFF',
+            'info' => '#1875D1',
+            'on-info' => '#FFFFFF',
+
             // Tertiary accent — for highlights, badges, emphasis not covered by primary.
             'accent' => '#C2410C',
             'on-accent' => '#FFFFFF',
@@ -92,6 +100,14 @@ return [
 
             'destructive' => '#F87171',
             'on-destructive' => '#0F172A',
+
+            // Semantic status colors — success, warning, info.
+            'success' => '#34D399',
+            'on-success' => '#0F172A',
+            'warning' => '#FBBF24',
+            'on-warning' => '#0F172A',
+            'info' => '#60A5FA',
+            'on-info' => '#0F172A',
 
             'accent' => '#FDBA74',
             'on-accent' => '#0F172A',

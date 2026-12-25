@@ -1,4 +1,63 @@
-<column ref="shop-screen" fill class="safe-area bg-theme-background px-4 py-6">
-    <text class="text-xl font-bold text-theme-on-background mb-4">@php echo ucfirst(str_replace('-', ' ', 'shop')); @endphp</text>
-    <text class="text-theme-on-surface-variant">Placeholder screen — mock data only.</text>
+<column ref="shop-screen" fill class="safe-area bg-theme-background">
+    <scroll-view ref="shop-scroll" class="w-full">
+        <column class="w-full px-4 py-4 gap-5">
+
+            <!-- Header -->
+            <row class="w-full items-center justify-between mb-3">
+                <text class="text-xl font-bold text-theme-on-background">Shop</text>
+                <icon name="cart" class="text-theme-on-background" :size="24" @press="navigate('/cart')" />
+            </row>
+
+            <!-- Search bar -->
+            <row class="w-full items-center gap-2 mb-4">
+                <outlined-text-input label="Search products" native:model="searchQuery" class="flex-1" />
+            </row>
+
+            <!-- Category filter chips -->
+            <text class="text-sm font-semibold text-theme-on-surface-variant mb-2">Categories</text>
+            <row class="w-full gap-2 mb-5">
+                @foreach ($categories as $category)
+                    <button
+                        ref="cat-{{ $category['id'] }}"
+                        class="px-4 py-2 rounded-lg border text-sm font-medium"
+                        :class="$selectedCategory === $category['id'] ? 'bg-theme-primary border-theme-primary text-theme-on-primary' : 'border-theme-outline bg-theme-surface text-theme-on-surface-variant'"
+                        @press="selectCategory('{{ $category['id'] }}')"
+                    >
+                        {{ $category['name'] }}
+                    </button>
+                @endforeach
+            </row>
+
+            <!-- Product grid header with sort -->
+            <row class="w-full justify-between items-center mb-3">
+                <text class="text-lg font-bold text-theme-on-background">Products</text>
+                <outlined-text-input label="Sort" native:model="sortBy" class="w-40" />
+            </row>
+
+            <!-- Product grid -->
+            <column class="w-full gap-3">
+                @foreach (array_chunk($products, 2) as $rowProducts)
+                    <row class="w-full gap-3">
+                        @foreach ($rowProducts as $product)
+                            @include('native.partials.product-card', [
+                                'product' => $product,
+                                'onAdd' => 'addToCart',
+                                'onFavourite' => 'toggleFavourite',
+                            ])
+                        @endforeach
+                    </row>
+                @endforeach
+            </column>
+
+            @if (count($products) === 0)
+                <column class="w-full items-center py-20 text-center">
+                    <icon name="magnifyingglass" class="text-theme-on-surface-variant opacity-30" :size="48" />
+                    <text class="text-theme-on-surface-variant mt-3">No products found</text>
+                </column>
+            @endif
+
+        </column>
+    </scroll-view>
+
+    @include('native.partials.bottom-nav', ['active' => 'shop'])
 </column>
