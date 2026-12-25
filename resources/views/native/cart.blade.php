@@ -23,7 +23,7 @@
                         <row class="w-full items-start justify-between gap-3 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
                             <image src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-20 h-20 rounded-xl object-cover" />
                             <column class="flex-1 gap-1">
-                                <text class="text-base font-semibold text-theme-on-surface line-clamp-1">{{ $item['name'] }}</text>
+                                <text class="text-base font-semibold text-theme-on-surface">{{ $item['name'] }}</text>
                                 <row class="w-full items-center gap-1">
                                     <text class="text-xs font-medium text-theme-on-surface-variant">{{ $item['weight'] }} &middot; {{ $item['category'] }}</text>
                                     @if ($item['frozen'])

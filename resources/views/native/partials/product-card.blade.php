@@ -13,7 +13,7 @@
                 <icon name="heart" class="text-theme-danger" :size="18" />
             </button>
         </column>
-        <text class="text-base font-semibold text-theme-on-surface line-clamp-1">{{ $product['name'] }}</text>
+        <text class="text-base font-semibold text-theme-on-surface">{{ $product['name'] }}</text>
         <text class="text-sm text-theme-on-surface-variant">{{ $product['weight'] }} &middot; {{ $product['category'] }}</text>
         <row class="w-full items-center justify-between mt-1">
             <text class="text-base font-bold text-theme-price">{{ $product['price'] }}</text>

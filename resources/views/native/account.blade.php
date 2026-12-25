@@ -43,7 +43,7 @@
                 <row class="w-full items-center justify-between p-4 rounded-xl bg-theme-surface border border-theme-outline mb-2">
                     <column class="gap-1">
                         <text class="text-sm font-medium text-theme-on-surface">{{ $address['label'] }}</text>
-                        <text class="text-sm text-theme-on-surface-variant line-clamp-2">{{ $address['address'] }}</text>
+                        <text class="text-sm text-theme-on-surface-variant">{{ $address['address'] }}</text>
                         @if ($address['isDefault'])
                             <badge variant="success" class="px-2 py-1 rounded-lg mt-1">
                                 <text class="text-[9px] font-semibold text-theme-on-success">Default</text>

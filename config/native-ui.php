@@ -40,30 +40,33 @@ return [
     'theme' => [
 
         'light' => [
-            // Primary brand color — used for filled buttons, active states, key accents.
-            'primary' => '#0F766E',
+            // Primary brand color — Cobalt Blue (#1475E8, brand-600).
+            // Used for filled buttons, active states, key accents.
+            'primary' => '#1475E8',
             'on-primary' => '#FFFFFF',
 
-            // Secondary / muted action color.
-            'secondary' => '#475569',
+            // Brand light shade — selected states, subtle highlights.
+            'brand-50' => '#F0F7FF',
+
+            // Secondary brand color — Ice Blue (#8EC5FF, brand-300).
+            'secondary' => '#8EC5FF',
             'on-secondary' => '#FFFFFF',
 
-            // Surface = cards, sheets, dialogs. Background = page root.
+            // Surface = cards, sheets, dialogs. Background = page root (Foggy White #F4F7FB).
             'surface' => '#FFFFFF',
-            'on-surface' => '#1B1B18',
-            'background' => '#FAFAFA',
-            'on-background' => '#1B1B18',
+            'on-surface' => '#172B4D',
+            'background' => '#F4F7FB',
+            'on-background' => '#172B4D',
 
             // Surface variant = filled text fields, muted tonal surfaces.
-            // on-surface-variant = muted label/hint text on those surfaces.
-            'surface-variant' => '#FAFAFA',
-            'on-surface-variant' => '#706F6C',
+            'surface-variant' => '#F8FAFD',
+            'on-surface-variant' => '#52647A',
 
             // Outline = neutral borders (text fields, dividers, cards).
-            'outline' => '#E5E5E5',
+            'outline' => '#E3EAF2',
 
             // Destructive actions — maps to `variant="destructive"` on components.
-            'destructive' => '#B91C1C',
+            'destructive' => '#DC4545',
             'on-destructive' => '#FFFFFF',
 
             // Semantic status colors — success, warning, info.
@@ -74,19 +77,19 @@ return [
             'info' => '#1875D1',
             'on-info' => '#FFFFFF',
 
-            // Tertiary accent — for highlights, badges, emphasis not covered by primary.
-            'accent' => '#C2410C',
+            // Tertiary accent — Electric Blue (#2687EF, brand-500).
+            'accent' => '#2687EF',
             'on-accent' => '#FFFFFF',
         ],
 
         'dark' => [
             // Leave empty or partial to auto-derive from `light` (luminance inversion).
             // Specify any token here to override the derived value.
-            'primary' => '#14B8A6',
+            'primary' => '#2687EF',
             'on-primary' => '#FFFFFF',
 
-            'secondary' => '#94A3B8',
-            'on-secondary' => '#0F172A',
+            'secondary' => '#55A5F5',
+            'on-secondary' => '#FFFFFF',
 
             'surface' => '#161615',
             'on-surface' => '#EDEDEC',
@@ -109,7 +112,7 @@ return [
             'info' => '#60A5FA',
             'on-info' => '#0F172A',
 
-            'accent' => '#FDBA74',
+            'accent' => '#38BDF8',
             'on-accent' => '#0F172A',
         ],
 
@@ -127,9 +130,8 @@ return [
     ],
 
     'fonts' => [
-        'default' => 'System',
-        'accent' => 'Archivo+Black-Regular',
-        'lobster' => 'Lobster+Two-Regular',
+        'default' => 'Inter',
+        'heading' => 'Manrope',
     ],
 
 ];
