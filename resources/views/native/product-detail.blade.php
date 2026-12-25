@@ -3,7 +3,7 @@
         <column class="w-full px-4 gap-6">
 
             <!-- Product Image -->
-            <column class="w-full h-80 rounded-2xl bg-theme-surface-variant overflow-hidden relative items-center justify-center">
+            <column class="w-full h-64 rounded-2xl bg-theme-surface-variant overflow-hidden relative items-center justify-center">
                 <image src="{{ $product['image'] }}" alt="{{ $product['name'] }}" class="w-full h-full object-cover" />
                 <button class="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/30 items-center justify-center" @press="goBack">
                     <icon name="chevron.left" class="text-white" :size="20" />
@@ -19,9 +19,12 @@
             <!-- Category badge -->
             <row class="w-full gap-2">
                 <badge variant="success" class="px-2 py-1 rounded-lg">
-                    <text class="text-[10px] font-semibold text-theme-on-success">Deep Frozen</text>
+                    <text class="text-[12px] font-semibold text-theme-on-success">Deep Frozen</text>
                 </badge>
-                <text class="text-[11px] font-medium text-theme-on-surface-variant">⭐ {{ $product['rating'] }} ({{ $product['reviews'] }} reviews)</text>
+                <row class="w-full items-center gap-1">
+                    <icon name="star.fill" class="text-theme-rating" :size="14" />
+                    <text class="text-[11px] font-medium text-theme-on-surface-variant">{{ $product['rating'] }} ({{ $product['reviews'] }} reviews)</text>
+                </row>
             </row>
 
             <!-- Product name -->
@@ -29,8 +32,8 @@
 
             <!-- Price -->
             <row class="w-full items-center gap-2 mb-2">
-                <text class="text-[28px] font-bold text-theme-price">{{ $product['price'] }}</text>
-                <text class="text-[12px] text-theme-on-surface-variant">{{ $product['weight'] }}</text>
+                <text class="text-2xl font-bold text-theme-price">{{ $product['price'] }}</text>
+                <text class="text-[12px] text-theme-on-surface-variant">{{ $weight }}</text>
             </row>
 
             <!-- Stock & delivery -->
@@ -97,7 +100,7 @@
 
             <!-- Related products -->
             <text class="text-lg font-semibold text-theme-on-background mt-8 mb-4">Related Products</text>
-            <scroll-view ref="related-scroll" horizontal class="w-full h-140 gap-3 px-0">
+            <scroll-view ref="related-scroll" horizontal class="w-full h-60 gap-3 px-0">
                 <row class="gap-3">
                     @foreach ($relatedProducts as $related)
                         @include('native.partials.product-card', [
@@ -119,11 +122,11 @@
             <column class="text-right">
                 <text class="text-[12px] font-medium text-theme-on-surface-variant">Total</text>
                 <text class="text-xl font-bold text-theme-price">
-                    ₦{{ number_format(4500 * $quantity) }}
+                    {{ $this->total() }}
                 </text>
             </column>
         </row>
-        <button variant="primary" class="w-full h-14 rounded-xl font-semibold" @press="addToCart">
+        <button variant="primary" class="w-full h-12 rounded-xl font-semibold" @press="addToCart">
             Add to Cart
         </button>
     </column>

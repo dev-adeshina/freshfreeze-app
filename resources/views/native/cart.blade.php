@@ -7,7 +7,7 @@
                 <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="goBack">
                     <icon name="chevron.left" class="text-theme-on-surface-variant" :size="20" />
                 </button>
-                <text class="text-xl font-bold text-theme-on-background">Your Cart</text>
+                <text class="text-[28px] font-bold text-theme-on-background">Your Cart</text>
                 <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="clearCart">
                     <icon name="trash" class="text-theme-danger" :size="18" />
                 </button>
@@ -20,7 +20,7 @@
 
                 @foreach ($cartItems as $item)
                     <column class="w-full gap-3 mb-3">
-                        <row class="w-full items-start justify-between gap-3 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
+                        <row class="w-full items-start justify-between gap-3 p-4 rounded-xl bg-theme-surface border border-theme-outline">
                             <image src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-20 h-20 rounded-xl object-cover" />
                             <column class="flex-1 gap-1">
                                 <text class="text-[14px] font-semibold text-theme-on-surface">{{ $item['name'] }}</text>
@@ -33,21 +33,21 @@
                                     @endif
                                 </row>
                                 <row class="w-full items-center justify-between mt-1">
-                                    <text class="text-[12px] font-medium text-theme-on-surface">{{ $item['price'] }}</text>
+                                    <text class="text-[14px] font-semibold text-theme-on-surface">{{ $item['price'] }}</text>
                                     @if ($item['originalPrice'])
                                         <text class="text-[11px] font-medium text-theme-on-surface-variant line-through">{{ $item['originalPrice'] }}</text>
                                     @endif
                                 </row>
                             </column>
                             <row class="items-center gap-2">
-                                <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="decrementQuantity({{ $item['id'] }})">
+                                <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="decrementQuantity({{ $item['id'] }})">
                                     <icon name="minus" class="text-theme-on-surface-variant" :size="14" />
                                 </button>
                                 <text class="text-[12px] font-semibold text-theme-on-surface">{{ $item['quantity'] }}</text>
-                                <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="incrementQuantity({{ $item['id'] }})">
+                                <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center text-[11px]" @press="incrementQuantity({{ $item['id'] }})">
                                     <icon name="plus" class="text-theme-on-surface-variant" :size="14" />
                                 </button>
-                                <button class="w-8 h-8 rounded-lg border border-theme-outline items-center justify-center" @press="removeItem({{ $item['id'] }})">
+                                <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="removeItem({{ $item['id'] }})">
                                     <icon name="trash" class="text-theme-danger" :size="16" />
                                 </button>
                             </row>
@@ -57,10 +57,10 @@
 
                 <!-- Order Summary -->
                 <text class="text-lg font-semibold text-theme-on-background mt-6 mb-2">Order Summary</text>
-                <column class="w-full gap-2 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
+                <column class="w-full gap-2 p-4 rounded-xl bg-theme-surface border border-theme-outline">
                     <row class="w-full justify-between">
                         <text class="text-[12px] text-theme-on-surface-variant">Subtotal</text>
-                        <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format(subtotal()) }}</text>
+                        <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format($this->subtotal()) }}</text>
                     </row>
                     <row class="w-full justify-between">
                         <text class="text-[12px] text-theme-on-surface-variant">Delivery Fee</text>
@@ -69,18 +69,18 @@
                     <divider class="w-full my-2 border-theme-outline" />
                     <row class="w-full justify-between">
                         <text class="text-[14px] font-semibold text-theme-on-surface">Total</text>
-                        <text class="text-xl font-bold text-theme-price">₦{{ number_format(total()) }}</text>
+                        <text class="text-xl font-bold text-theme-price">₦{{ number_format($this->total()) }}</text>
                     </row>
                 </column>
 
             @else
 
                 <!-- Empty cart state -->
-                <column class="w-full items-center py-20 text-center">
+                <column class="w-full items-center py-16 text-center">
                     <icon name="cart" class="text-theme-on-surface-variant opacity-30" :size="64" />
                     <text class="text-lg font-semibold text-theme-on-background mt-4">Your cart is empty</text>
                     <text class="text-[14px] text-theme-on-surface-variant mt-1">Add some frozen goodies to get started.</text>
-                    <button variant="primary" class="mt-8 px-8 py-3 rounded-xl font-semibold" @press="goToShop">
+                    <button variant="primary" class="mt-8 px-8 h-11 rounded-xl font-semibold" @press="goToShop">
                         Start Shopping
                     </button>
                 </column>
@@ -92,7 +92,7 @@
 
     @if (count($cartItems) > 0)
         <column class="safe-area-bottom w-full p-4 bg-theme-surface border-t border-theme-outline">
-            <button variant="primary" class="w-full h-16 rounded-xl font-semibold" @press="proceedToCheckout">
+            <button variant="primary" class="w-full h-12 rounded-xl font-semibold" @press="proceedToCheckout">
                 Proceed to Checkout
             </button>
         </column>

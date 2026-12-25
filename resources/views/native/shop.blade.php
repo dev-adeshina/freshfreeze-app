@@ -4,13 +4,15 @@
 
             <!-- Header -->
             <row class="w-full items-center justify-between mb-3">
-                <text class="text-xl font-bold text-theme-on-background">Shop</text>
-                <icon name="cart" class="text-theme-on-background" :size="24" @press="navigate('/cart')" />
+                <text class="text-[28px] font-bold text-theme-on-background">Shop</text>
+                <button class="w-10 h-10 items-center justify-center" @press="navigate('/cart')">
+                    <icon name="cart" class="text-theme-on-background" :size="22" />
+                </button>
             </row>
 
             <!-- Search bar -->
             <row class="w-full items-center gap-2 mb-4">
-                <outlined-text-input label="Search products" native:model="searchQuery" class="flex-1" />
+                <outlined-text-input placeholder="Search products" native:model="searchQuery" class="flex-1" />
             </row>
 
             <!-- Category filter chips -->
@@ -31,7 +33,7 @@
             <!-- Product grid header with sort -->
             <row class="w-full justify-between items-center mb-3">
                 <text class="text-lg font-semibold text-theme-on-background">Products</text>
-                <outlined-text-input label="Sort" native:model="sortBy" class="w-40" />
+                <select native:model="sortBy" :options="['Featured', 'Price: Low to High', 'Price: High to Low']" class="w-36" />
             </row>
 
             <!-- Product grid -->

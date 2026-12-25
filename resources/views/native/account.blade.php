@@ -4,13 +4,15 @@
 
             <!-- Header -->
             <row class="w-full items-center justify-between mb-3">
-                <text class="text-xl font-bold text-theme-on-background">Account</text>
-                <icon name="gear" class="text-theme-on-background" :size="20" />
+                <text class="text-[28px] font-bold text-theme-on-background">Account</text>
+                <icon name="gear" class="text-theme-on-background" :size="20" @press="editProfile" />
             </row>
 
             <!-- Profile Section -->
-            <row class="w-full items-center gap-4 p-5 rounded-2xl bg-theme-surface border border-theme-outline mb-6">
-                <image src="images/nativephp-logo.png" alt="Profile photo" class="w-16 h-16 rounded-full object-cover border-2 border-theme-outline" />
+            <row class="w-full items-center gap-4 p-4 rounded-xl bg-theme-surface border border-theme-outline mb-6">
+                <column class="w-16 h-16 rounded-full bg-theme-primary items-center justify-center border-2 border-theme-outline">
+                    <text class="text-[24px] font-bold text-theme-on-primary">A</text>
+                </column>
                 <column class="flex-1 gap-1">
                     <text class="text-lg font-semibold text-theme-on-surface">{{ $customerName }}</text>
                     <text class="text-[12px] text-theme-on-surface-variant">{{ $customerPhone }}</text>
@@ -25,11 +27,11 @@
             <text class="text-lg font-semibold text-theme-on-background mb-3">Personal Information</text>
             <row class="w-full gap-3">
                 <column class="flex-1 p-4 rounded-xl bg-theme-surface border border-theme-outline">
-                    <text class="text-[10px] font-semibold text-theme-on-surface-variant uppercase tracking-wider">Name</text>
+                    <text class="text-[11px] font-semibold text-theme-on-surface-variant uppercase tracking-wider">Name</text>
                     <text class="text-[14px] font-medium text-theme-on-surface">{{ $customerName }}</text>
                 </column>
                 <column class="flex-1 p-4 rounded-xl bg-theme-surface border border-theme-outline">
-                    <text class="text-[10px] font-semibold text-theme-on-surface-variant uppercase tracking-wider">Phone</text>
+                    <text class="text-[11px] font-semibold text-theme-on-surface-variant uppercase tracking-wider">Phone</text>
                     <text class="text-[14px] font-medium text-theme-on-surface">{{ $customerPhone }}</text>
                 </column>
             </row>
@@ -46,7 +48,7 @@
                         <text class="text-[12px] text-theme-on-surface-variant">{{ $address['address'] }}</text>
                         @if ($address['isDefault'])
                             <badge variant="success" class="px-2 py-1 rounded-lg mt-1">
-                                <text class="text-[9px] font-semibold text-theme-on-success">Default</text>
+                                <text class="text-[12px] font-semibold text-theme-on-success">Default</text>
                             </badge>
                         @endif
                     </column>
@@ -55,7 +57,7 @@
             @endforeach
 
             <!-- Order History -->
-            <button class="w-full h-14 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4" @press="viewOrderHistory">
+            <button class="w-full h-12 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4" @press="viewOrderHistory">
                 <column class="gap-1">
                     <text class="text-[14px] font-semibold text-theme-on-surface">Order History</text>
                     <text class="text-[11px] text-theme-on-surface-variant">View your past orders</text>
@@ -64,7 +66,7 @@
             </button>
 
             <!-- Payment Preferences -->
-            <button class="w-full h-14 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="paymentPreferences">
+            <button class="w-full h-12 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="paymentPreferences">
                 <column class="gap-1">
                     <text class="text-[14px] font-semibold text-theme-on-surface">Payment Preferences</text>
                     <text class="text-[11px] text-theme-on-surface-variant">Manage payment methods</text>
@@ -73,7 +75,7 @@
             </button>
 
             <!-- Notification Preferences -->
-            <button class="w-full h-14 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="notificationPreferences">
+            <button class="w-full h-12 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="notificationPreferences">
                 <column class="gap-1">
                     <text class="text-[14px] font-semibold text-theme-on-surface">Notification Preferences</text>
                     <text class="text-[11px] text-theme-on-surface-variant">Manage alerts and notifications</text>
@@ -82,7 +84,7 @@
             </button>
 
             <!-- Help & Support -->
-            <button class="w-full h-14 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="helpSupport">
+            <button class="w-full h-12 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="helpSupport">
                 <column class="gap-1">
                     <text class="text-[14px] font-semibold text-theme-on-surface">Help & Support</text>
                     <text class="text-[11px] text-theme-on-surface-variant">Contact customer support</text>
@@ -91,7 +93,7 @@
             </button>
 
             <!-- About -->
-            <button class="w-full h-14 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="aboutFreshFreeze">
+            <button class="w-full h-12 rounded-xl border border-theme-outline bg-theme-surface items-center justify-between px-4 mt-2" @press="aboutFreshFreeze">
                 <column class="gap-1">
                     <text class="text-[14px] font-semibold text-theme-on-surface">About FRESH FREEZE</text>
                     <text class="text-[11px] text-theme-on-surface-variant">Learn more about us</text>
@@ -100,7 +102,7 @@
             </button>
 
             <!-- Logout -->
-            <button class="w-full h-14 rounded-xl border border-theme-destructive bg-theme-surface items-center justify-between px-4 mt-6 text-theme-destructive font-semibold" @press="logout">
+            <button class="w-full h-12 rounded-xl border border-theme-destructive bg-theme-surface items-center justify-between px-4 mt-6 text-theme-destructive font-semibold" @press="logout">
                 <column class="gap-1">
                     <text class="text-[14px] font-semibold text-theme-destructive">Logout</text>
                 </column>

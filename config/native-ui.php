@@ -117,8 +117,8 @@ return [
         ],
 
         // Corner radii (points / dp).
-        'radius-sm' => 4,
-        'radius-md' => 8,
+        'radius-sm' => 8,
+        'radius-md' => 12,
         'radius-lg' => 16,
         'radius-full' => 9999,
 

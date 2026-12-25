@@ -4,8 +4,7 @@
 
             <!-- Header -->
             <row class="w-full items-center justify-between mb-3">
-                <text class="text-xl font-bold text-theme-on-background">My Orders</text>
-                <icon name="bell" class="text-theme-on-background" :size="20" />
+                <text class="text-[28px] font-bold text-theme-on-background">My Orders</text>
             </row>
 
             <!-- Tabs -->
@@ -32,12 +31,12 @@
                 @if (count($activeOrders) > 0)
                     @foreach ($activeOrders as $order)
                         <column class="w-full gap-3 mb-4">
-                            <row class="w-full items-start justify-between gap-3 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
+                            <row class="w-full items-start justify-between gap-3 p-4 rounded-xl bg-theme-surface border border-theme-outline">
                                 <column class="gap-1">
                                     <row class="w-full items-center justify-between">
                                         <text class="text-[14px] font-semibold text-theme-on-surface">{{ $order['id'] }}</text>
                                         <badge variant="success" class="px-2 py-1 rounded-lg">
-                                            <text class="text-[10px] font-semibold text-theme-on-success">{{ $order['status'] }}</text>
+                                            <text class="text-[12px] font-semibold text-theme-on-success">{{ $order['status'] }}</text>
                                         </badge>
                                     </row>
                                     <text class="text-[12px] text-theme-on-surface-variant">{{ $order['date'] }}</text>
@@ -56,7 +55,7 @@
                         </column>
                     @endforeach
                 @else
-                    <column class="w-full items-center py-20 text-center">
+                    <column class="w-full items-center py-16 text-center">
                         <icon name="clock" class="text-theme-on-surface-variant opacity-30" :size="48" />
                         <text class="text-lg font-semibold text-theme-on-background mt-4">No active orders</text>
                         <text class="text-[14px] text-theme-on-surface-variant mt-1">Your active orders will appear here.</text>
@@ -66,12 +65,12 @@
                 @if (count($pastOrders) > 0)
                     @foreach ($pastOrders as $order)
                         <column class="w-full gap-3 mb-4">
-                            <row class="w-full items-start justify-between gap-3 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
+                            <row class="w-full items-start justify-between gap-3 p-4 rounded-xl bg-theme-surface border border-theme-outline">
                                 <column class="gap-1">
                                     <row class="w-full items-center justify-between">
                                         <text class="text-[14px] font-semibold text-theme-on-surface">{{ $order['id'] }}</text>
                                         <badge variant="success" class="px-2 py-1 rounded-lg">
-                                            <text class="text-[10px] font-semibold text-theme-on-success">{{ $order['status'] }}</text>
+                                            <text class="text-[12px] font-semibold text-theme-on-success">{{ $order['status'] }}</text>
                                         </badge>
                                     </row>
                                     <text class="text-[12px] text-theme-on-surface-variant">{{ $order['date'] }}</text>
@@ -90,7 +89,7 @@
                         </column>
                     @endforeach
                 @else
-                    <column class="w-full items-center py-20 text-center">
+                    <column class="w-full items-center py-16 text-center">
                         <icon name="clock" class="text-theme-on-surface-variant opacity-30" :size="48" />
                         <text class="text-lg font-semibold text-theme-on-background mt-4">No past orders</text>
                         <text class="text-[14px] text-theme-on-surface-variant mt-1">Your order history will appear here.</text>

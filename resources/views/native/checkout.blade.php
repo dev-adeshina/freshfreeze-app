@@ -7,13 +7,13 @@
                 <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="goBack">
                     <icon name="chevron.left" class="text-theme-on-surface-variant" :size="20" />
                 </button>
-                <text class="text-xl font-bold text-theme-on-background">Checkout</text>
-                <image src="images/nativephp-logo.png" alt="FRESH FREEZE" class="w-8 h-8 object-contain" />
+                <text class="text-[28px] font-bold text-theme-on-background">Checkout</text>
+                <column class="w-10 h-10"></column>
             </row>
 
             <!-- Delivery Address -->
             <text class="text-lg font-semibold text-theme-on-background mb-2">Delivery Address</text>
-            <row class="w-full items-start gap-3 p-4 rounded-2xl bg-theme-surface border border-theme-outline cursor-pointer" @press="changeAddress">
+            <row class="w-full items-start gap-3 p-4 rounded-xl bg-theme-surface border border-theme-outline cursor-pointer" @press="changeAddress">
                 <icon name="location.fill" class="text-theme-brand flex-shrink-0" :size="20" />
                 <column class="flex-1 gap-1">
                     <text class="text-[12px] font-medium text-theme-on-surface">Home Address</text>
@@ -27,7 +27,7 @@
 
             <button
                 ref="delivery-standard"
-                class="w-full h-16 rounded-2xl border items-center justify-between px-4"
+                class="w-full h-12 rounded-xl border items-center justify-between px-4"
                 :class="$selectedDelivery === 'standard' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
                 @press="selectDelivery('standard')"
             >
@@ -40,7 +40,7 @@
 
             <button
                 ref="delivery-express"
-                class="w-full h-16 rounded-2xl border mt-3 items-center justify-between px-4"
+                class="w-full h-12 rounded-xl border mt-3 items-center justify-between px-4"
                 :class="$selectedDelivery === 'express' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
                 @press="selectDelivery('express')"
             >
@@ -56,7 +56,7 @@
 
             <button
                 ref="payment-transfer"
-                class="w-full h-16 rounded-2xl border items-center justify-between px-4"
+                class="w-full h-12 rounded-xl border items-center justify-between px-4"
                 :class="$selectedPayment === 'transfer' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
                 @press="selectPayment('transfer')"
             >
@@ -69,7 +69,7 @@
 
             <button
                 ref="payment-card"
-                class="w-full h-16 rounded-2xl border mt-3 items-center justify-between px-4"
+                class="w-full h-12 rounded-xl border mt-3 items-center justify-between px-4"
                 :class="$selectedPayment === 'card' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
                 @press="selectPayment('card')"
             >
@@ -82,7 +82,7 @@
 
             <button
                 ref="payment-cod"
-                class="w-full h-16 rounded-2xl border mt-3 items-center justify-between px-4"
+                class="w-full h-12 rounded-xl border mt-3 items-center justify-between px-4"
                 :class="$selectedPayment === 'cod' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
                 @press="selectPayment('cod')"
             >
@@ -95,19 +95,19 @@
 
             <!-- Order Summary -->
             <text class="text-lg font-semibold text-theme-on-background mt-6 mb-2">Order Summary</text>
-            <column class="w-full gap-2 p-4 rounded-2xl bg-theme-surface border border-theme-outline">
+            <column class="w-full gap-2 p-4 rounded-xl bg-theme-surface border border-theme-outline">
                 <row class="w-full justify-between">
                     <text class="text-[12px] text-theme-on-surface-variant">Subtotal</text>
-                    <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format(subtotal()) }}</text>
+                    <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format($this->subtotal()) }}</text>
                 </row>
                 <row class="w-full justify-between">
                     <text class="text-[12px] text-theme-on-surface-variant">Delivery Fee</text>
-                    <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format(deliveryFee()) }}</text>
+                    <text class="text-[12px] font-medium text-theme-on-surface">₦{{ number_format($this->deliveryFee()) }}</text>
                 </row>
                 <divider class="w-full my-2 border-theme-outline" />
                 <row class="w-full justify-between">
                     <text class="text-[14px] font-semibold text-theme-on-surface">Total</text>
-                    <text class="text-xl font-bold text-theme-price">₦{{ number_format(total()) }}</text>
+                    <text class="text-xl font-bold text-theme-price">₦{{ number_format($this->total()) }}</text>
                 </row>
             </column>
 
@@ -120,7 +120,7 @@
 
     <!-- Bottom Place Order button -->
     <column class="safe-area-bottom w-full p-4 bg-theme-surface border-t border-theme-outline">
-        <button variant="primary" class="w-full h-16 rounded-xl font-semibold" @press="placeOrder">
+        <button variant="primary" class="w-full h-12 rounded-xl font-semibold" @press="placeOrder">
             Place Order
         </button>
     </column>

@@ -90,7 +90,11 @@ class Cart extends NativeComponent
 
     public function subtotal(): int
     {
-        return array_reduce($this->cartItems, fn ($carry, $item) => $carry + (4500 * $item['quantity']), 0);
+        return array_reduce($this->cartItems, function ($carry, $item) {
+            $price = (int) preg_replace('/[^\d]/', '', $item['price']);
+
+            return $carry + ($price * $item['quantity']);
+        }, 0);
     }
 
     public function deliveryFee(): int

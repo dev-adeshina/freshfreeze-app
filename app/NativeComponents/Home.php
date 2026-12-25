@@ -40,7 +40,7 @@ class Home extends NativeComponent
             'image' => 'https://images.unsplash.com/photo-1604906022839-f54fcbb42b48?w=400&h=400&fit=crop',
             'rating' => 4.6,
             'reviews' => 94,
-            'badge' => 'Fresh Stock',
+            'badge' => 'In Stock',
             'frozen' => true,
         ],
         [
