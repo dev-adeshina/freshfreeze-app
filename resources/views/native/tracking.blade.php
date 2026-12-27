@@ -1,39 +1,39 @@
-<column ref="tracking-screen" fill class="safe-area bg-theme-background">
-    <scroll-view ref="tracking-scroll" class="w-full">
+<column ref="tracking-screen" fill class="safe-area-top bg-theme-background">
+    <scroll-view ref="tracking-scroll" class="w-full flex-1">
         <column class="w-full px-4 py-4 gap-4">
 
             <!-- Header -->
             <row class="w-full items-center justify-between mb-3">
-                <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="goBack">
+                <pressable class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="goBack">
                     <icon name="chevron.left" class="text-theme-on-surface-variant" :size="20" />
-                </button>
-                <text class="text-[28px] font-bold text-theme-on-background">Order Tracking</text>
-                <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="contactSupport">
+                </pressable>
+                <text class="text-[21px] font-bold text-theme-on-background">Order Tracking</text>
+                <pressable class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="contactSupport">
                     <icon name="headset" class="text-theme-on-surface-variant" :size="20" />
-                </button>
+                </pressable>
             </row>
 
             <!-- Order Information -->
             <row class="w-full items-start justify-between gap-2 p-3 rounded-xl bg-theme-surface border border-theme-outline mb-4">
                 <column class="gap-0.5">
                     <text class="text-[12px] font-medium text-theme-on-surface-variant">Order Number</text>
-                    <text class="text-lg font-semibold text-theme-on-surface">{{ $orderNumber }}</text>
+                    <text class="text-[18px] font-semibold text-theme-on-surface">{{ $orderNumber }}</text>
                     <text class="text-[11px] font-medium text-theme-brand">Live Tracking</text>
                 </column>
-                <text class="text-[14px] font-bold text-theme-price">{{ $estimatedDelivery }}</text>
+                <text class="text-[14px] font-bold text-theme-price whitespace-nowrap">{{ $estimatedDelivery }}</text>
             </row>
 
             <!-- Map Section -->
-            <text class="text-lg font-semibold text-theme-on-background mb-3">Delivery Map</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mb-3">Delivery Map</text>
             <column class="w-full h-56 rounded-xl bg-theme-surface-variant border border-theme-outline overflow-hidden relative items-center justify-center">
                 <column class="absolute inset-0 flex-col items-center justify-center gap-2">
                     <icon name="map" class="text-theme-brand opacity-60" :size="40" />
                     <text class="text-[12px] font-medium text-theme-on-surface-variant">Delivery Route</text>
                     <text class="text-[11px] text-theme-on-surface-variant opacity-60">Static map preview</text>
                 </column>
-                <button class="absolute top-3 right-3 w-10 h-10 rounded-lg border border-theme-outline bg-white/90 items-center justify-center text-[11px]" @press="viewFullMap">
+                <pressable class="absolute top-3 right-3 w-10 h-10 rounded-lg border border-theme-outline bg-white/90 items-center justify-center text-[11px]" @press="viewFullMap">
                     Full Map
-                </button>
+                </pressable>
             </column>
             <row class="w-full justify-between mt-2">
                 <text class="text-[11px] text-theme-on-surface-variant">Rider: {{ $rider['distance'] }}</text>
@@ -41,7 +41,7 @@
             </row>
 
             <!-- Order Status -->
-            <text class="text-lg font-semibold text-theme-on-background mt-4 mb-3">Order Status</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mt-4 mb-3">Order Status</text>
             <column class="w-full gap-1">
                 @foreach ($statusTimeline as $index => $status)
                     <row class="w-full items-center gap-3 py-2" @if ($index < count($statusTimeline) - 1) border-b border-theme-outline @endif>
@@ -60,7 +60,7 @@
             </column>
 
             <!-- Rider Information -->
-            <text class="text-lg font-semibold text-theme-on-background mt-4 mb-3">Your Rider</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mt-4 mb-3">Your Rider</text>
             <row class="w-full items-start justify-between gap-2 p-3 rounded-xl bg-theme-surface border border-theme-outline mb-4">
                 <image src="{{ $rider['image'] }}" alt="{{ $rider['name'] }}" class="w-14 h-14 rounded-full object-cover border-2 border-theme-outline" />
                 <column class="flex-1 gap-0.5">
@@ -73,17 +73,17 @@
                     <text class="text-[11px] text-theme-on-surface-variant">{{ $rider['distance'] }}</text>
                 </column>
                 <column class="gap-2">
-                    <button class="w-10 h-10 rounded-full border border-theme-outline items-center justify-center" @press="callRider">
+                    <pressable class="w-10 h-10 rounded-full border border-theme-outline items-center justify-center" @press="callRider">
                         <icon name="phone" class="text-theme-brand" :size="18" />
-                    </button>
-                    <button class="w-10 h-10 rounded-full border border-theme-outline items-center justify-center" @press="chatRider">
+                    </pressable>
+                    <pressable class="w-10 h-10 rounded-full border border-theme-outline items-center justify-center" @press="chatRider">
                         <icon name="message" class="text-theme-brand" :size="18" />
-                    </button>
+                    </pressable>
                 </column>
             </row>
 
             <!-- Live Weighing Photo Proof -->
-            <text class="text-lg font-semibold text-theme-on-background mt-4 mb-3">Live Weighing Photo Proof</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mt-4 mb-3">Live Weighing Photo Proof</text>
             <row class="w-full items-start justify-between mb-2">
                 <text class="text-[11px] font-semibold text-theme-on-surface-variant">Verified</text>
                 <badge variant="success" class="px-2 py-1 rounded-lg">
@@ -107,11 +107,10 @@
     </scroll-view>
 
     <!-- Bottom Call Rider button -->
-    <column class="safe-area-bottom w-full p-4 bg-theme-surface border-t border-theme-outline">
-        <button variant="primary" class="w-full h-12 rounded-xl font-semibold" @press="callRider">
+    <column class="w-full p-4 bg-theme-surface border-t border-theme-outline">
+        <button variant="primary" class="w-full h-11 rounded-xl font-semibold" @press="callRider">
             Call Rider
         </button>
     </column>
 
-    @include('native.partials.bottom-nav', ['active' => 'orders'])
 </column>

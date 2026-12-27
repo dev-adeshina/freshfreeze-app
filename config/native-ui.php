@@ -42,7 +42,7 @@ return [
         'light' => [
             // Primary brand color — Cobalt Blue (#1475E8, brand-600).
             // Used for filled buttons, active states, key accents.
-            'primary' => '#1475E8',
+            'primary' => '#0877DF',
             'on-primary' => '#FFFFFF',
 
             // Brand light shade — selected states, subtle highlights.

@@ -1,25 +1,33 @@
-<column ref="product-card" class="w-1/2" @navigate='/product-detail'>
-    <column class="w-full gap-2 p-3 rounded-xl bg-theme-surface border border-theme-outline">
-        <column ref="product-image" class="w-full h-36 rounded-lg bg-theme-surface-variant overflow-hidden items-center justify-center relative">
-            <image src="{{ $product['image'] }}" alt="{{ $product['name'] }}" class="w-full h-full object-cover" />
-            @if (! empty($product['badge']))
-                <column class="absolute top-2 left-2">
-                    <badge variant="success" class="px-2 py-1 rounded-lg">
-                        <text class="text-[11px] font-semibold text-theme-on-success">{{ $product['badge'] }}</text>
-                    </badge>
-                </column>
-            @endif
-            <button class="absolute top-2 right-2 w-11 h-11 rounded-full bg-white/90 items-center justify-center shadow-sm" @press="toggleFavourite({{ $product['id'] }})">
-                <icon name="heart" class="text-theme-danger" :size="18" />
-            </button>
-        </column>
-        <text class="text-[14px] font-semibold text-theme-on-surface">{{ $product['name'] }}</text>
-        <text class="text-[11px] text-theme-on-surface-variant">{{ $product['weight'] }} &middot; {{ $product['category'] }}</text>
-        <row class="w-full items-center justify-between mt-1">
-            <text class="text-[14px] font-bold text-theme-price">{{ $product['price'] }}</text>
-            <button class="w-11 h-11 rounded-full bg-theme-primary items-center justify-center" @press="addToCart({{ $product['id'] }})">
-                <icon name="plus" class="text-theme-on-primary" :size="18" />
-            </button>
+@use('App\Icons\Ios')
+@use('App\Icons\Android')
+
+@props(['product', 'width' => 'w-full'])
+
+<column class="{{ $width }} gap-1.5 p-2 rounded-[13px] bg-white border border-[#e4ebf3] overflow-hidden">
+    <column class="w-full h-[112px] rounded-[9px] bg-[#edf2f7] overflow-hidden relative items-center justify-center">
+        <image src="{{ $product['image'] }}" alt="{{ $product['name'] }}" class="w-full h-full object-cover" />
+        @if (isset($product['badge']) && $product['badge'])
+            <column class="absolute bottom-1.5 left-1.5 px-1.5 py-1 rounded-[6px] bg-white">
+                <text class="text-[8px] font-extrabold text-[#0877df]">{{ $product['badge'] }}</text>
+            </column>
+        @endif
+        <pressable class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-white/95 items-center justify-center" @press="toggleFavourite({{ $product['id'] }})" a11y-label="Favourite">
+            <icon name="heart" class="text-[#52647a]" :size="14" />
+        </pressable>
+    </column>
+    <column class="px-0.5 py-1 gap-0.5">
+        <text class="text-[12px] font-extrabold text-[#172b4d] leading-[1.2] truncate">{{ $product['name'] }}</text>
+        <text class="text-[9px] text-[#718096] mt-1">{{ $product['meta'] ?? '' }}</text>
+        <row class="w-full items-center justify-between gap-1.5 mt-2">
+            <column class="gap-0">
+                <text class="text-[12px] font-extrabold text-[#075fc6] leading-none whitespace-nowrap">{{ $product['price'] }}</text>
+                @if (isset($product['unit']) && $product['unit'])
+                    <text class="text-[9px] text-[#718096] font-medium">{{ $product['unit'] }}</text>
+                @endif
+            </column>
+            <pressable class="w-7 h-7 rounded-full bg-[#0877df] items-center justify-center" @press="addToCart({{ $product['id'] }})" a11y-label="Add to cart">
+                <icon name="plus" class="text-white" :size="15" />
+            </pressable>
         </row>
     </column>
 </column>

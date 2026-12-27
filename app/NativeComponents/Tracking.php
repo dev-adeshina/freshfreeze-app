@@ -23,14 +23,14 @@ class Tracking extends NativeComponent
         'name' => 'Adeola Okafor',
         'rating' => 4.9,
         'reviews' => 128,
-        'image' => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop',
+        'image' => 'images/rider.jpg',
         'distance' => '1.2 km away',
     ];
 
     public array $weighingPhotos = [
-        ['url' => 'https://images.unsplash.com/photo-1546069901-ba9599a7e62c?w=300&h=300&fit=crop', 'label' => 'Boneless Beef', 'time' => '12:15 PM', 'verified' => true],
-        ['url' => 'https://images.unsplash.com/photo-1604906022839-f54fcbb42b48?w=300&h=300&fit=crop', 'label' => 'Fresh Chicken', 'time' => '12:18 PM', 'verified' => true],
-        ['url' => 'https://images.unsplash.com/photo-1563900677257-fa324a1e022d?w=300&h=300&fit=crop', 'label' => 'Catfish Steaks', 'time' => '12:22 PM', 'verified' => true],
+        ['url' => 'images/products/frozen-beef.jpg', 'label' => 'Boneless Beef', 'time' => '12:15 PM', 'verified' => true],
+        ['url' => 'images/products/chicken-laps.jpg', 'label' => 'Fresh Chicken', 'time' => '12:18 PM', 'verified' => true],
+        ['url' => 'images/products/frozen-fish.jpg', 'label' => 'Catfish Steaks', 'time' => '12:22 PM', 'verified' => true],
     ];
 
     public function goBack(): void

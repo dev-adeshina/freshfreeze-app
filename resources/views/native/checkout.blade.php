@@ -1,18 +1,18 @@
-<column ref="checkout-screen" fill class="safe-area bg-theme-background">
-    <scroll-view ref="checkout-scroll" class="w-full">
+<column ref="checkout-screen" fill class="safe-area-top bg-theme-background">
+    <scroll-view ref="checkout-scroll" class="w-full flex-1">
         <column class="w-full px-4 py-4 gap-4">
 
             <!-- Header -->
             <row class="w-full items-center justify-between mb-3">
-                <button class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="goBack">
+                <pressable class="w-10 h-10 rounded-lg border border-theme-outline items-center justify-center" @press="goBack">
                     <icon name="chevron.left" class="text-theme-on-surface-variant" :size="20" />
-                </button>
-                <text class="text-[28px] font-bold text-theme-on-background">Checkout</text>
+                </pressable>
+                <text class="text-[21px] font-bold text-theme-on-background">Checkout</text>
                 <column class="w-10 h-10"></column>
             </row>
 
             <!-- Delivery Address -->
-            <text class="text-lg font-semibold text-theme-on-background mb-2">Delivery Address</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mb-2">Delivery Address</text>
             <row class="w-full items-start gap-2 p-3 rounded-xl bg-theme-surface border border-theme-outline cursor-pointer" @press="changeAddress">
                 <icon name="location.fill" class="text-theme-brand flex-shrink-0" :size="20" />
                 <column class="flex-1 gap-1">
@@ -23,9 +23,9 @@
             </row>
 
             <!-- Delivery Options -->
-            <text class="text-lg font-semibold text-theme-on-background mt-4 mb-3">Delivery Options</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mt-4 mb-3">Delivery Options</text>
 
-            <button
+            <pressable
                 ref="delivery-standard"
                 class="w-full h-11 rounded-xl border items-center justify-between px-4"
                 :class="$selectedDelivery === 'standard' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
@@ -36,9 +36,9 @@
                     <text class="text-[11px] text-theme-on-surface-variant">1–3 hours &middot; ₦1,000</text>
                 </column>
                 <icon name="checkmark.circle" :class="$selectedDelivery === 'standard' ? 'text-theme-primary' : 'text-theme-on-surface-variant'" :size="20" />
-            </button>
+            </pressable>
 
-            <button
+            <pressable
                 ref="delivery-express"
                 class="w-full h-11 rounded-xl border mt-2 items-center justify-between px-4"
                 :class="$selectedDelivery === 'express' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
@@ -49,12 +49,12 @@
                     <text class="text-[11px] text-theme-on-surface-variant">45 minutes &middot; ₦2,000</text>
                 </column>
                 <icon name="checkmark.circle" :class="$selectedDelivery === 'express' ? 'text-theme-primary' : 'text-theme-on-surface-variant'" :size="20" />
-            </button>
+            </pressable>
 
             <!-- Payment Method -->
-            <text class="text-lg font-semibold text-theme-on-background mt-4 mb-3">Payment Method</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mt-4 mb-3">Payment Method</text>
 
-            <button
+            <pressable
                 ref="payment-transfer"
                 class="w-full h-11 rounded-xl border items-center justify-between px-4"
                 :class="$selectedPayment === 'transfer' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
@@ -65,9 +65,9 @@
                     <text class="text-[11px] text-theme-on-surface-variant">Bank App / USSD</text>
                 </column>
                 <icon name="checkmark.circle" :class="$selectedPayment === 'transfer' ? 'text-theme-primary' : 'text-theme-on-surface-variant'" :size="20" />
-            </button>
+            </pressable>
 
-            <button
+            <pressable
                 ref="payment-card"
                 class="w-full h-11 rounded-xl border mt-2 items-center justify-between px-4"
                 :class="$selectedPayment === 'card' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
@@ -78,9 +78,9 @@
                     <text class="text-[11px] text-theme-on-surface-variant">Debit / Credit Card</text>
                 </column>
                 <icon name="checkmark.circle" :class="$selectedPayment === 'card' ? 'text-theme-primary' : 'text-theme-on-surface-variant'" :size="20" />
-            </button>
+            </pressable>
 
-            <button
+            <pressable
                 ref="payment-cod"
                 class="w-full h-11 rounded-xl border mt-2 items-center justify-between px-4"
                 :class="$selectedPayment === 'cod' ? 'border-theme-primary bg-theme-brand-50' : 'border-theme-outline bg-theme-surface'"
@@ -91,10 +91,10 @@
                     <text class="text-[11px] text-theme-on-surface-variant">Pay when you receive</text>
                 </column>
                 <icon name="checkmark.circle" :class="$selectedPayment === 'cod' ? 'text-theme-primary' : 'text-theme-on-surface-variant'" :size="20" />
-            </button>
+            </pressable>
 
             <!-- Order Summary -->
-            <text class="text-lg font-semibold text-theme-on-background mt-4 mb-2">Order Summary</text>
+            <text class="text-[18px] font-semibold text-theme-on-background mt-4 mb-2">Order Summary</text>
             <column class="w-full gap-1.5 p-3 rounded-xl bg-theme-surface border border-theme-outline">
                 <row class="w-full justify-between">
                     <text class="text-[11px] text-theme-on-surface-variant">Subtotal</text>
@@ -107,7 +107,7 @@
                 <divider class="w-full my-2 border-theme-outline" />
                 <row class="w-full justify-between">
                     <text class="text-[14px] font-semibold text-theme-on-surface">Total</text>
-                    <text class="text-[20px] font-bold text-theme-price">₦{{ number_format($this->total()) }}</text>
+                    <text class="text-[14px] font-bold text-theme-price whitespace-nowrap">₦{{ number_format($this->total()) }}</text>
                 </row>
             </column>
 
@@ -119,11 +119,10 @@
     </scroll-view>
 
     <!-- Bottom Place Order button -->
-    <column class="safe-area-bottom w-full p-4 bg-theme-surface border-t border-theme-outline">
-        <button variant="primary" class="w-full h-12 rounded-xl font-semibold" @press="placeOrder">
+    <column class="w-full p-4 bg-theme-surface border-t border-theme-outline">
+        <button variant="primary" class="w-full h-11 rounded-xl font-semibold" @press="placeOrder">
             Place Order
         </button>
     </column>
 
-    @include('native.partials.bottom-nav', ['active' => 'cart'])
 </column>

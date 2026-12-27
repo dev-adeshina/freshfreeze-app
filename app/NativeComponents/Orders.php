@@ -16,9 +16,9 @@ class Orders extends NativeComponent
             'date' => 'Today, 2:15 PM',
             'status' => 'Packed in Cooler Box',
             'statusColor' => 'primary',
-            'items' => 'Boneless Beef (1kg) &middot; Fresh Chicken (1kg)',
+            'items' => 'Boneless Beef (1kg) · Fresh Chicken (1kg)',
             'total' => '₦12,200',
-            'image' => 'https://images.unsplash.com/photo-1546069901-ba9599a7e62c?w=300&h=300&fit=crop',
+            'image' => 'images/products/frozen-beef.jpg',
         ],
         [
             'id' => 'FF-2026-0141',
@@ -27,7 +27,7 @@ class Orders extends NativeComponent
             'statusColor' => 'primary',
             'items' => 'Catfish Steaks (1kg)',
             'total' => '₦4,200',
-            'image' => 'https://images.unsplash.com/photo-1563900677257-fa324a1e022d?w=300&h=300&fit=crop',
+            'image' => 'images/products/frozen-fish.jpg',
         ],
     ];
 
@@ -37,9 +37,9 @@ class Orders extends NativeComponent
             'date' => 'Dec 23, 6:45 PM',
             'status' => 'Delivered',
             'statusColor' => 'theme-success',
-            'items' => 'Turkey Wings (1kg) &middot; Beef Shaki (1kg)',
+            'items' => 'Turkey Wings (1kg) · Beef Shaki (1kg)',
             'total' => '₦6,600',
-            'image' => 'https://images.unsplash.com/photo-1630586337155-a2e02e250d83?w=300&h=300&fit=crop',
+            'image' => 'images/products/turkey-wings.jpg',
         ],
         [
             'id' => 'FF-2026-0139',
@@ -48,7 +48,7 @@ class Orders extends NativeComponent
             'statusColor' => 'theme-success',
             'items' => 'Owambe Pack (Mixed)',
             'total' => '₦145,000',
-            'image' => 'https://images.unsplash.com/photo-1546069901-ba9599a7e62c?w=300&h=300&fit=crop',
+            'image' => 'images/products/frozen-beef.jpg',
         ],
         [
             'id' => 'FF-2026-0138',
@@ -57,7 +57,7 @@ class Orders extends NativeComponent
             'statusColor' => 'theme-danger',
             'items' => 'Fresh Chicken (1kg)',
             'total' => '₦3,200',
-            'image' => 'https://images.unsplash.com/photo-1604906022839-f54fcbb42b48?w=300&h=300&fit=crop',
+            'image' => 'images/products/chicken-laps.jpg',
         ],
     ];
 

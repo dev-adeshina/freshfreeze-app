@@ -1,4 +1,4 @@
-Read and follow `@AGENTS.md` as the project's permanent development instructions.
+Read and follow `@AGENTS.md` and `@context/AI-IMPLEMENTATION-PROTOCOL.md` as the project's subsequent development instructions.
 
 Read `@context/specs/units/002-nativephp-api-integration.md` as the authoritative specification for this task.
 
@@ -12,36 +12,32 @@ Before implementation:
 
 Update `@context/progress-tracker.md` to mark this unit as IN PROGRESS.
 
-Implementation rules:
+Implement the unit strictly according to its specification.
 
-- Implement exactly what the specification requires.
-- Stay strictly within the scope of this unit.
-- Follow the established architecture and coding standards.
-- Do not introduce speculative features, unnecessary abstractions, dependencies or unrelated refactoring.
-- Do not duplicate existing functionality.
-- Do not modify files outside the unit's scope unless strictly necessary.
-- Do not modify protected or generated files without explicit authorization.
-- Do not silently make decisions when requirements are ambiguous or materially incomplete.
-- Do not read unrelated project documentation or files unnecessarily.
+Before implementation:
+- Inspect the existing codebase and Git working tree.
+- Verify all unit dependencies.
+- Read only the relevant supporting documentation.
+- Update the progress tracker to IN PROGRESS.
 
-Verification:
+During implementation:
+- Follow the established NativePHP architecture.
+- Respect existing backend contracts and approved technical decisions.
+- Avoid unnecessary dependencies, abstractions and unrelated modifications.
+- Do not invent missing requirements or silently make significant architectural decisions.
 
-- Verify every acceptance criterion in the specification.
-- Run the relevant tests, checks and build commands.
-- Fix issues introduced by your implementation.
-- Review the final Git diff.
-- Confirm that no unrelated changes or sensitive files are included.
+Before completion:
+- Verify every acceptance criterion.
+- Run relevant tests and build checks.
+- Review the Git diff.
+- Update relevant documentation where necessary.
 
-Upon successful completion:
+Upon successful verification:
+- Update the progress tracker to COMPLETE.
+- Create a descriptive Git commit.
+- Push to the current branch.
+- Provide a concise completion report with verification results, commit hash and push status.
 
-1. Update `@context/progress-tracker.md` to mark the unit as COMPLETE.
-2. Update relevant documentation if the implementation changes an approved architectural or technical decision.
-3. Create a descriptive Git commit.
-4. Push the commit to the current working branch.
-5. Report a concise summary of the implementation, verification results, commit hash and push status.
+Never mark an incomplete unit as COMPLETE. Never overwrite existing user changes, force-push or expose secrets.
 
-Do not mark the unit COMPLETE, commit or push if its acceptance criteria have not been satisfied.
 
-Do not overwrite existing user changes, amend unrelated commits, force-push or expose secrets.
-
-Return a concise completion report. Do not reproduce project documentation or provide unnecessary implementation narration.

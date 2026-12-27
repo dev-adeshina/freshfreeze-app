@@ -5,7 +5,7 @@ use Native\Mobile\Testing\Native;
 
 it('renders the home screen with native components', function () {
     $screen = Native::test(Home::class);
-    $screen->assertSee('Categories')
+    $screen->assertSee('Shop by Category')
         ->assertSee('Popular Near You')
         ->assertSee('Beef')
         ->assertSee('Chicken')
